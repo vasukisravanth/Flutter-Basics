@@ -7,19 +7,108 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'BreakFast',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
+      backgroundColor: Colors.white,
+      appBar: appBar(),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          searchfield(),
+          SizedBox(height: 40),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 20),
+                child: Text(
+                  'Category',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              SizedBox(height: 100),
+              Container(
+                height: 150,
+                color: Colors.green,
+                child: ListView.builder(
+                  itemBuilder: (context, index) {
+                    return Container();
+                  },
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Container searchfield() {
+    return Container(
+      margin: EdgeInsets.only(top: 40, left: 20, right: 20),
+      decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: Color(0xff1D1617).withOpacity(0.11),
+            blurRadius: 40,
+            spreadRadius: 0.0,
+          ),
+        ],
+      ),
+      child: TextField(
+        decoration: InputDecoration(
+          filled: true,
+          fillColor: Colors.white,
+          hintText: 'Search Here',
+          prefixIcon: Padding(
+            padding: const EdgeInsets.all(12),
+            child: SvgPicture.asset('assets/icons/search-svgrepo-com.svg'),
+          ),
+          suffixIcon: Container(
+            width: 100,
+            child: IntrinsicHeight(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  VerticalDivider(
+                    color: Colors.black,
+                    thickness: 0.1,
+                    indent: 10,
+                    endIndent: 10,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: SvgPicture.asset(
+                      'assets/icons/filter-svgrepo-com.svg',
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
-        elevation: 0.0,
-        centerTitle: true,
-        backgroundColor: Colors.white,
-        leading: Container(
+      ),
+    );
+  }
+
+  AppBar appBar() {
+    return AppBar(
+      title: const Text(
+        'BreakFast',
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: Colors.black,
+        ),
+      ),
+      elevation: 0.0,
+      centerTitle: true,
+      backgroundColor: Colors.white,
+      leading: GestureDetector(
+        onTap: () => {},
+        child: Container(
           alignment: Alignment.center,
           margin: const EdgeInsets.all(10),
           width: 30, // Set explicit width
@@ -34,8 +123,12 @@ class HomePage extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
         ),
-        actions: [
-          Container(
+      ),
+
+      actions: [
+        GestureDetector(
+          onTap: () {},
+          child: Container(
             alignment: Alignment.center,
             margin: const EdgeInsets.all(10),
             width: 30, // Set explicit width
@@ -50,8 +143,8 @@ class HomePage extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
